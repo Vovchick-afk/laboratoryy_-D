@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+</head>
+<body>
+    <a href="{% url 'archive' %}">Все статьи</a>
+    <h1>Вход</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <div>
+            <input type="text" name="username" placeholder="Логин" value="{{ form.username|default:'' }}">
+        </div>
+        <br>
+        <div>
+            <input type="password" name="password" placeholder="Пароль">
+        </div>
+        <br>
+        <button type="submit">Войти</button>
+    </form>
+    {% if form.errors %}
+        <p style="color: red;">{{ form.errors }}</p>
+    {% endif %}
+</body>
+</html>
