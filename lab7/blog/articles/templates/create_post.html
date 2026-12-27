@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создать статью</title>
+</head>
+<body>
+    <a href="{% url 'archive' %}">Все записи</a>
+    <h1>Написать статью</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <div>
+            <input type="text" name="title" placeholder="Название статьи" value="{{ form.title|default:'' }}">
+        </div>
+        <br>
+        <div>
+            <textarea name="text" rows="8" placeholder="Текст статьи">{{ form.text|default:'' }}</textarea>
+        </div>
+        <br>
+        <button type="submit">Сохранить</button>
+    </form>
+    {% if form.errors %}
+        <p style="color: red;">{{ form.errors }}</p>
+    {% endif %}
+</body>
+</html>
